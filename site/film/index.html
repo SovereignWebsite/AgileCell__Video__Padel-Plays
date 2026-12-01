@@ -61,6 +61,7 @@ h2{font-size:1.25rem;margin:2rem 0 .5rem}ol,ul.plain{color:var(--muted);padding-
 pre{background:rgba(127,127,127,.1);padding:.8rem 1rem;border-radius:6px;white-space:pre-wrap;font-size:.9rem;color:var(--fg)}
 code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 @media (max-width:599px){footer,.family-credit,.family,.site-links{font-size:15px}}
+.stage canvas{display:block;max-width:100%;height:auto;border-radius:8px;background:#0f1e3d}.stage canvas.portrait{max-height:80vh;width:auto;margin:0 auto}.controls{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin:.5rem 0 1rem}.controls select,.controls button{font:inherit;padding:.35rem .6rem;min-height:44px}.time{font-variant-numeric:tabular-nums;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -93,7 +94,29 @@ code{font-size:.9em}main a,main code{overflow-wrap:anywhere}
 <div class="mark">Draft v0.2 · not approved, not posted</div>
 <h1>Six plays every new padel player meets</h1>
 <p>The Padel UK hub's tactics library, read on 1 December 2026: the six classic plays, each animated by the hub's own Padel Studio while its talk plays, with the talk's own words as subtitles. The hub is padel.sport.sovereignweb.site, a site in the Sovereign Website family. Landscape (1920x1080) and portrait (1080x1920). Nothing is posted until Dinis Cruz approves the exact version.</p>
-<p><img src="/film/v0.2/frame0/full-1280x720.png" width="1280" height="720" alt="Frame 0 of the full film: the headline Six plays every new padel player meets, over screenshots of the six plays." style="max-width:100%;height:auto;border-radius:8px"></p>
+<section aria-labelledby="h-watch">
+<h2 id="h-watch">Watch it here</h2>
+<p>Played live in your browser from the film's own code: the same drawing as the renders, with the hub's talks (sound on). Subtitles are in the picture.</p>
+<div class="controls">
+  <label>Cut <select id="cut">
+      <option value="v0.2/scenes.json">The full film (4 min 20 s)</option>
+      <option value="v0.2/plays/lob-to-take-net.json">1. The lob to take the net (one play)</option>
+      <option value="v0.2/plays/bandeja-and-recovery.json">2. The bandeja and the recovery (one play)</option>
+      <option value="v0.2/plays/chiquita.json">3. The chiquita (one play)</option>
+      <option value="v0.2/plays/back-glass-defence.json">4. Defending off the back glass (one play)</option>
+      <option value="v0.2/plays/serve-and-move-in.json">5. Serve and move to the net (one play)</option>
+      <option value="v0.2/plays/through-the-middle.json">6. Through the middle (one play)</option>
+  </select></label>
+  <label>Format <select id="fmt"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+  <button type="button" id="play" disabled>Play</button> <span id="time" class="time">0:00</span>
+</div>
+<div id="stage" class="stage"></div>
+<p id="status" role="status" class="time"></p>
+</section>
+<script src="/film/vendor/plays.js"></script>
+<script src="/film/vendor/padel.js"></script>
+<script src="/film/make/frame.js"></script>
+<script src="/film/watch.js"></script>
 <h2>The full film, 4 min 20 s</h2>
 <ol>
   <li>Frame 0 is the cover: all six plays, a screenshot of each one's page on the hub, and the library's own note (6 s).</li>
