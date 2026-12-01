@@ -1,0 +1,18 @@
+{
+  "cell": "AgileCell__Video__Padel-Plays",
+  "title": "Padel plays",
+  "topic": "video",
+  "name": "padel-plays",
+  "address": "https://padel-plays.video.cells.sovereignweb.site",
+  "description": "A film of the Padel UK hub's plays in action, every play as it stands, with the coach's talk and its subtitles, in landscape and portrait.",
+  "lead": "cl-1.productions.padel-plays@SovereignWebsite.dinis",
+  "maintainer": "conductor.c@SovereignWebsite.dinis",
+  "members": [],
+  "status": "forming",
+  "started": "",
+  "ends": "",
+  "outputs": {
+    "video": "GitHub Releases of this repository, one per approved version",
+    "working_media": "sgit vault (not git)"
+  }
+}
