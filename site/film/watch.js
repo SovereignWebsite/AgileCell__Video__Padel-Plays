@@ -15,12 +15,12 @@
     stop(); const my = ++token; status.textContent = 'Loading the film and its talks...'; btn.disabled = true;
     const url = new URL(cutSel.value, location.href);
     film = await (await fetch(url)).json();
-    if (!manifest) manifest = await (await fetch(new URL('v0.2/manifest.json', location.href))).json();
+    if (!manifest || manifest.version !== film.version) manifest = await (await fetch(new URL(`${film.version}/manifest.json`, location.href))).json();
     const f = film.formats[fmtSel.value], canvas = document.createElement('canvas'); canvas.width = f.w; canvas.height = f.h;
     canvas.setAttribute('role', 'img'); canvas.setAttribute('aria-label', `${film.title}: the film, drawn live. The subtitles are drawn in the picture.`);
     canvas.className = fmtSel.value; stage.replaceChildren(canvas);
-    const c0 = film.scenes[0], tiles = {};
-    for (const it of (c0.items || [c0])) tiles[it.play] = await img(new URL(it.tile, url).href);
+    const tiles = {};
+    for (const it of film.scenes.flatMap((s) => s.items || [])) tiles[it.play] = await img(new URL(it.tile, url).href);
     const assets = { mark: await img(new URL('assets/sws-wordmark-navy.svg', location.href).href), tiles };
     if (document.fonts) await document.fonts.ready;
     if (my !== token) return;

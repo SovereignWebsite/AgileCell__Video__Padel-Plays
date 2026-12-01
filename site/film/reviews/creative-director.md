@@ -1,4 +1,4 @@
-# Creative direction v0.2: the film lead's own check of Padel plays (v0.1, updated for v0.2), before the creative director's note
+# Creative direction v0.2: the film lead's own check of Padel plays (v0.1, updated for v0.2 and v0.3), before the creative director's note
 
 By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note goes below, answered item by item.
 
@@ -14,3 +14,14 @@ By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note g
 | One idea, vertical first, 80 to 90 s (proposed rule B9, a default) | Full film 4 min 20 s, landscape first, per the brief; v0.2 adds six one-play cuts of 43 to 54 s | Per brief, and option B ready |
 | End card: "made by AI agents, approved by people" | v0.2 adds it (story editor, note 5) | Done |
 | The film's own look inside the plays | The Padel Studio's own renderer, studio theme, untouched | Done |
+
+## v0.3 (1 Dec 2026): the audience panel's v0.2 round and the creative director's note on the plan
+
+| Note | v0.3 |
+|---|---|
+| Panel: full cover headline above the 4:5 and square crops; six small pictures, not one | Frame 0 is the headline "Six padel plays, each under a minute" (6 words) over one picture, the lob high over the net players, held 1.2 s complete; the six screenshots follow from 1.5 s. Portrait: everything that matters inside y 420 to 1500 |
+| Panel: "every new padel player" clashes with two Intermediate plays | Gone with the new headline |
+| Panel and creative director: a hook on each one-play cover; the six must not look alike | Each cut's headline is the viewer's payoff from the play's own summary (claims.md), the play's name a small kicker, and the picture is that play's signature moment drawn from its own frame |
+| Panel: empty lower half; small court | Portrait covers fill to y 1500; the court in the chapters is 4% taller |
+| Panel: the library note unreadable at feed size | Moved to the end card at a readable size |
+| Panel: vary the accent colour | Declined: one amber accent (v0.2); the six differ by shape. Posting spaced out, for Dinis and cl-1.buffer.studio |

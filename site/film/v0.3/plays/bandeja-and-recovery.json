@@ -1,0 +1,150 @@
+{
+ "id": "padel-plays-bandeja-and-recovery",
+ "version": "v0.3",
+ "status": "draft",
+ "title": "The bandeja and the recovery",
+ "builds_on": "The Padel Studio's lesson-tour v0.1 (/studio/films/lesson-tour/v0.1/scenes.json): the same player edition (film2.js: plays loop for the length of the talk, views alternate behind and top, speed 0.9, lead 0.6 s), the same talks and the same notation. Added here: all six plays, an opening of the six, subtitles timed to the audio (../cues.json), and landscape and portrait.",
+ "source": {
+  "repository": "SovereignWebsite/Site__Sport__Padel",
+  "commit": "3cee13ed531888fd566a6e36cd8ac43185f0d6f9",
+  "site": "https://padel.sport.sovereignweb.site",
+  "site_version_read": "v0.1.51 (3aceaee), 1 Dec 2026",
+  "note": "Read only. tactics/plays.js, studio/assets/padel.js and the six talks are byte for byte the files lesson-tour v0.1 names in its manifest."
+ },
+ "formats": {
+  "landscape": {
+   "w": 1920,
+   "h": 1080
+  },
+  "portrait": {
+   "w": 1080,
+   "h": 1920
+  }
+ },
+ "fps": 30,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The talks made for the tactics library by b.padel.studio, reused: no new voice calls. Said in the end credits only (Dinis's rule from the estate debrief)."
+ },
+ "library_note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+ "scenes": [
+  {
+   "id": "cover",
+   "kind": "playcover",
+   "seconds": 2.5,
+   "headline": "Answer the lob, keep the net",
+   "accent": "keep",
+   "kicker": "The bandeja and the recovery · 2 of 6 · Intermediate",
+   "summary": "Answer a lob with a controlled, sliced overhead, then get straight back to the net.",
+   "play": "bandeja-and-recovery",
+   "at": 2,
+   "view": "behind"
+  },
+  {
+   "id": "bandeja-and-recovery",
+   "kind": "play",
+   "play": "bandeja-and-recovery",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 44.31,
+   "on_screen": "The bandeja and the recovery",
+   "kicker": "2 of 6 · Intermediate",
+   "narration": "The bandeja and the recovery. When you hold the net, the other pair will lob you. Smashing every lob is risky: a flat smash bounces high off the back glass and comes back. The bandeja is a controlled overhead played with slice, from the side, at shoulder to head height. It goes deep and stays low off the glass, so the far pair cannot attack it. Its purpose is not to win the point. It buys time: the ball travels slowly enough for you to step back in to the net before they play again. Coaching points. turn side-on early; keep the ball in front of you; aim deep and to the side glass; recover forward straight after the hit.",
+   "audio": "/tactics/audio/bandeja-and-recovery.mp3",
+   "audio_seconds": 42.71,
+   "cues": [
+    {
+     "start": 0,
+     "end": 1.98,
+     "text": "The bandeja and the recovery."
+    },
+    {
+     "start": 2.54,
+     "end": 5.1,
+     "text": "When you hold the net, the other pair will lob you."
+    },
+    {
+     "start": 5.65,
+     "end": 7.48,
+     "text": "Smashing every lob is risky:"
+    },
+    {
+     "start": 7.9,
+     "end": 11.42,
+     "text": "a flat smash bounces high off the back glass and comes back."
+    },
+    {
+     "start": 11.99,
+     "end": 15.43,
+     "text": "The bandeja is a controlled overhead played with slice,"
+    },
+    {
+     "start": 15.8,
+     "end": 18.18,
+     "text": "from the side, at shoulder to head height."
+    },
+    {
+     "start": 18.64,
+     "end": 23.26,
+     "text": "It goes deep and stays low off the glass, so the far pair cannot attack it."
+    },
+    {
+     "start": 23.91,
+     "end": 26.13,
+     "text": "Its purpose is not to win the point."
+    },
+    {
+     "start": 26.58,
+     "end": 27.61,
+     "text": "It buys time:"
+    },
+    {
+     "start": 27.87,
+     "end": 32.64,
+     "text": "the ball travels slowly enough for you to step back in to the net before they play again."
+    },
+    {
+     "start": 33.32,
+     "end": 34.28,
+     "text": "Coaching points:"
+    },
+    {
+     "start": 34.61,
+     "end": 37.64,
+     "text": "turn side-on early; keep the ball in front of you;"
+    },
+    {
+     "start": 37.95,
+     "end": 42.32,
+     "text": "aim deep and to the side glass; recover forward straight after the hit."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 5,
+   "on_screen": "Answer the lob, keep the net",
+   "accent": "keep",
+   "lines": [
+    "Plays, animation and talks: the Padel Studio of the Padel UK hub, a Sovereign Website site",
+    "Voice made by AI (ElevenLabs, a premade voice)",
+    "Made by AI agents, approved by people"
+   ],
+   "note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+   "address": "padel.sport.sovereignweb.site/tactics",
+   "made": "Film made as code: padel-plays.video.cells.sovereignweb.site"
+  }
+ ],
+ "total_seconds": 51.81,
+ "cut_of": "padel-plays v0.3"
+}

@@ -11,7 +11,7 @@
   function make(canvas, film, assets) {
     const W = canvas.width, H = canvas.height, P = H > W, c = canvas.getContext('2d');
     // the court's area: landscape, the frame above the subtitle strip; portrait, a square-ish band in the middle
-    const area = P ? { x: 0, y: 380, w: W, h: 980 } : { x: 0, y: 150, w: W, h: H - 150 - 190 };
+    const area = P ? { x: 0, y: 360, w: W, h: 1020 } : { x: 0, y: 150, w: W, h: H - 150 - 190 };
     const off = document.createElement('canvas'); off.width = area.w; off.height = area.h;
     const R = new Padel.Renderer(off, { overlay: false });
     let t0 = 0; const scenes = film.scenes.map((s) => { const o = { ...s, start: t0 }; t0 += s.seconds; return o; });
@@ -27,24 +27,35 @@
       return lines.length * px * 1.12;
     }
     function centred(lines, y, px, colour, w = 500, lh = 1.3) { c.font = font(w, px); c.fillStyle = colour; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; lines.forEach((l, i) => c.fillText(l, W / 2, y + i * px * lh)); return lines.length * px * lh; }
-    function cover(s, tl) {
+    // one play at one moment, drawn by the studio's renderer into a box: the signature picture of a cover
+    const pics = {};
+    function moment(id, at, view, x, y, w, h) {
+      const k = `${id}|${at}|${view}|${w}x${h}`;
+      if (!pics[k]) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const r = new Padel.Renderer(cv, { overlay: false }); r.theme = 'studio'; r.view = view; r.setPlay(Padel.LIBRARY.find((p) => p.id === id)); r.draw(at); pics[k] = cv; }
+      c.save(); rrect(x, y, w, h, 16); c.clip(); c.drawImage(pics[k], x, y); c.restore();
+    }
+    function hero(s) {
+      // frame 0 of the full film: the headline and one picture, the most striking moment of the six
       c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
-      const hy = P ? 300 : 128, hp = P ? 84 : 76;
-      const hh = headline(s.headline, s.accent, W / 2, hy, hp, P ? W - 120 : W - 200);
-      centred([s.sub], hy + hh - hp * 0.12 + (P ? 26 : 20), P ? 34 : 32, MINT, 600);
-      const cols = P ? 2 : 3, gap = P ? 22 : 28, tw = P ? 430 : 500, th = tw * 560 / 992;
-      const gx = (W - (cols * tw + (cols - 1) * gap)) / 2, gy = P ? hy + hh + 56 : 262, lab = P ? 26 : 26;
+      const hp = P ? 92 : 80, hy = P ? 520 : 130, hh = headline(s.headline, s.accent, W / 2, hy, hp, P ? W - 100 : W - 200);
+      const y = hy + hh - hp * 0.4 + (P ? 10 : 6), h = P ? 1500 - y : H - y - 90, w = P ? W : Math.min(W - 120, h * 1.9);
+      moment(s.play, s.at, s.view, (W - w) / 2, y, w, h);
+      mark();
+    }
+    function cover(s, tl) {
+      // all six, as screenshots of their pages on the hub (Dinis: "a little screenshot of each one"), with readable names
+      c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
+      const sy = P ? 470 : 96; centred([s.sub], sy, P ? 34 : 34, MINT, 700);
+      const cols = P ? 2 : 3, gap = P ? 22 : 28, tw = P ? 430 : 540, th = tw * 560 / 992, lab = P ? 28 : 30;
+      const gx = (W - (cols * tw + (cols - 1) * gap)) / 2, gy = sy + (P ? 40 : 44);
       s.items.forEach((it, k) => {
-        const x = gx + (k % cols) * (tw + gap), y = gy + Math.floor(k / cols) * (th + gap + lab + 14);
+        const x = gx + (k % cols) * (tw + gap), y = gy + Math.floor(k / cols) * (th + gap + lab + 16);
         c.save(); rrect(x, y, tw, th, 12); c.clip(); c.drawImage(assets.tiles[it.play], x, y, tw, th); c.restore();
-        // a walk across the six, one at a time, after the cover has held
-        const on = tl > 0.8 && Math.floor((tl - 0.8) / 0.8) === k;
+        const on = tl > 0.5 && Math.floor((tl - 0.5) / 0.7) === k; // a walk across the six, one at a time
         c.lineWidth = on ? 5 : 1.5; c.strokeStyle = on ? AMBER : 'rgba(134,201,166,.55)'; rrect(x, y, tw, th, 12); c.stroke();
         let lp = lab; const lt = `${k + 1}. ${it.title}`; for (c.font = font(700, lp); c.measureText(lt).width > tw && lp > 18; lp--) c.font = font(700, lp);
         c.fillStyle = WHITE; c.textAlign = 'left'; c.textBaseline = 'top'; c.fillText(lt, x + 2, y + th + 10);
       });
-      const ny = P ? gy + 3 * (th + gap + lab + 14) + 16 : gy + 2 * (th + gap + lab + 14) + 22;
-      centred(wrap(film.library_note, P ? W - 160 : 1100, font(500, P ? 26 : 22)), ny, P ? 26 : 22, DIM, 500, 1.35);
       mark();
     }
     function cueAt(s, tl) {
@@ -71,35 +82,36 @@
       const q = cueAt(s, tl);
       if (q) {
         const px = P ? 46 : 46, max = P ? W - 100 : 1500, lines = wrap(q.text, max, font(600, px)), lh = px * 1.28;
-        const top = P ? area.y + area.h + 24 : area.y + area.h + (190 - lines.length * lh) / 2 - 8;
+        const top = P ? area.y + area.h + 14 : area.y + area.h + (190 - lines.length * lh) / 2 - 8;
         centred(lines, top + px, px, WHITE, 600, 1.28);
       }
       mark();
     }
     function playcover(s) {
-      // frame 0 of a one-play cut: what the play is called, one accent word, and the play itself as the hub shows it
+      // frame 0 of a one-play cut: the viewer's payoff as the headline, the play's name as a small kicker, and the
+      // play's signature moment drawn from its own frame, so the six covers differ by shape, not colour
       c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
-      const top = P ? 330 : 120;
+      const top = P ? 470 : 84;
       c.font = font(700, P ? 34 : 30); c.fillStyle = MINT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(s.kicker, W / 2, top);
-      const hh = headline(s.headline, s.accent, W / 2, top + (P ? 120 : 100), P ? 96 : 84, P ? W - 120 : W - 240);
-      const tw = P ? W - 96 : 1180, th = tw * 560 / 992, x = (W - tw) / 2, y = top + (P ? 120 : 100) + hh + (P ? 20 : 10);
-      c.save(); rrect(x, y, tw, th, 16); c.clip(); c.drawImage(assets.tiles[s.play], x, y, tw, th); c.restore();
-      c.lineWidth = 2; c.strokeStyle = 'rgba(134,201,166,.6)'; rrect(x, y, tw, th, 16); c.stroke();
+      const hp = P ? 92 : 80, hy = top + (P ? 100 : 86), hh = headline(s.headline, s.accent, W / 2, hy, hp, P ? W - 100 : W - 200);
+      const y = hy + hh - hp * 0.4 + (P ? 10 : 6), h = P ? 1500 - y : H - y - 90, w = P ? W : Math.min(W - 120, h * 1.9);
+      moment(s.play, s.at, s.view, (W - w) / 2, y, w, h);
       mark();
     }
     function end(s) {
       c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
-      let y = P ? 560 : 300;
+      let y = P ? 480 : 230;
       y += headline(s.on_screen, s.accent || 'Six', W / 2, y, P ? 80 : 72, P ? W - 120 : W - 200) + (P ? 40 : 24);
       y += centred([s.address], y + 8, P ? 44 : 40, WHITE, 700) + (P ? 40 : 28);
       for (const l of s.lines) y += centred(wrap(l, P ? W - 140 : W - 300, font(500, P ? 34 : 32)), y, P ? 34 : 32, WHITE, 500, 1.35) + (P ? 14 : 8);
+      if (s.note) y += centred(wrap(s.note, P ? W - 160 : 1300, font(500, P ? 30 : 28)), y + (P ? 16 : 10), P ? 30 : 28, DIM, 500, 1.35) + (P ? 16 : 10);
       y += P ? 30 : 20; centred(wrap(s.made, P ? W - 140 : W - 300, font(500, P ? 30 : 28)), y, P ? 30 : 28, MINT, 600);
       mark();
     }
     function draw(t) {
       t = Math.max(0, Math.min(total - 1e-6, t));
       const i = scenes.findIndex((s) => t >= s.start && t < s.start + s.seconds), s = scenes[i], tl = t - s.start;
-      if (s.kind === 'index') cover(s, tl); else if (s.kind === 'playcover') playcover(s); else if (s.kind === 'play') play(s, i, tl); else end(s, tl);
+      if (s.kind === 'hero') hero(s); else if (s.kind === 'index') cover(s, tl); else if (s.kind === 'playcover') playcover(s); else if (s.kind === 'play') play(s, i, tl); else end(s, tl);
       // a short dip to navy between scenes; frame 0 is the cover, complete, and the last 3 s are held still
       const inA = i === 0 ? 1 : Math.min(1, tl / 0.3), outA = i === scenes.length - 1 ? 1 : Math.min(1, (s.seconds - tl) / 0.3), a = Math.min(inA, outA);
       if (a < 1) { c.globalAlpha = 1 - a; c.fillStyle = NAVY; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }

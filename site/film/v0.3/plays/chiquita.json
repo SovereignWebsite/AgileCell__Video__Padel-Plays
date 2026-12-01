@@ -1,0 +1,135 @@
+{
+ "id": "padel-plays-chiquita",
+ "version": "v0.3",
+ "status": "draft",
+ "title": "The chiquita",
+ "builds_on": "The Padel Studio's lesson-tour v0.1 (/studio/films/lesson-tour/v0.1/scenes.json): the same player edition (film2.js: plays loop for the length of the talk, views alternate behind and top, speed 0.9, lead 0.6 s), the same talks and the same notation. Added here: all six plays, an opening of the six, subtitles timed to the audio (../cues.json), and landscape and portrait.",
+ "source": {
+  "repository": "SovereignWebsite/Site__Sport__Padel",
+  "commit": "3cee13ed531888fd566a6e36cd8ac43185f0d6f9",
+  "site": "https://padel.sport.sovereignweb.site",
+  "site_version_read": "v0.1.51 (3aceaee), 1 Dec 2026",
+  "note": "Read only. tactics/plays.js, studio/assets/padel.js and the six talks are byte for byte the files lesson-tour v0.1 names in its manifest."
+ },
+ "formats": {
+  "landscape": {
+   "w": 1920,
+   "h": 1080
+  },
+  "portrait": {
+   "w": 1080,
+   "h": 1920
+  }
+ },
+ "fps": 30,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The talks made for the tactics library by b.padel.studio, reused: no new voice calls. Said in the end credits only (Dinis's rule from the estate debrief)."
+ },
+ "library_note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+ "scenes": [
+  {
+   "id": "cover",
+   "kind": "playcover",
+   "seconds": 2.5,
+   "headline": "Make the net players volley up",
+   "accent": "up",
+   "kicker": "The chiquita · 3 of 6 · Intermediate",
+   "summary": "A soft, low ball at the feet of the net players, so they must volley up and you can move in.",
+   "play": "chiquita",
+   "at": 2.7,
+   "view": "behind"
+  },
+  {
+   "id": "chiquita",
+   "kind": "play",
+   "play": "chiquita",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 35.638,
+   "on_screen": "The chiquita",
+   "kicker": "3 of 6 · Intermediate",
+   "narration": "The chiquita. The chiquita is a slow, low ball from the back of the court that dips just over the net and lands at the net players' feet. A ball at the feet cannot be volleyed down. The net player has to lift it, and a lifted ball is your chance. As soon as you play it, both of you move forward. When their weak volley comes, you are already at the net. Coaching points. soft hands and a short swing; aim low over the net, at the feet or into the middle; move up behind the ball.",
+   "audio": "/tactics/audio/chiquita.mp3",
+   "audio_seconds": 34.038,
+   "cues": [
+    {
+     "start": 0,
+     "end": 0.9,
+     "text": "The chiquita."
+    },
+    {
+     "start": 1.76,
+     "end": 3.17,
+     "text": "The chiquita is a slow,"
+    },
+    {
+     "start": 3.17,
+     "end": 9.34,
+     "text": "low ball from the back of the court that dips just over the net and lands at the net players' feet."
+    },
+    {
+     "start": 9.8,
+     "end": 12.49,
+     "text": "A ball at the feet cannot be volleyed down."
+    },
+    {
+     "start": 13.04,
+     "end": 17.04,
+     "text": "The net player has to lift it, and a lifted ball is your chance."
+    },
+    {
+     "start": 17.65,
+     "end": 20.44,
+     "text": "As soon as you play it, both of you move forward."
+    },
+    {
+     "start": 20.91,
+     "end": 24.25,
+     "text": "When their weak volley comes, you are already at the net."
+    },
+    {
+     "start": 24.93,
+     "end": 25.79,
+     "text": "Coaching points:"
+    },
+    {
+     "start": 26.08,
+     "end": 31.48,
+     "text": "soft hands and a short swing; aim low over the net, at the feet or into the middle;"
+    },
+    {
+     "start": 32.04,
+     "end": 33.64,
+     "text": "move up behind the ball."
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 5,
+   "on_screen": "Make the net players volley up",
+   "accent": "up",
+   "lines": [
+    "Plays, animation and talks: the Padel Studio of the Padel UK hub, a Sovereign Website site",
+    "Voice made by AI (ElevenLabs, a premade voice)",
+    "Made by AI agents, approved by people"
+   ],
+   "note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+   "address": "padel.sport.sovereignweb.site/tactics",
+   "made": "Film made as code: padel-plays.video.cells.sovereignweb.site"
+  }
+ ],
+ "total_seconds": 43.138,
+ "cut_of": "padel-plays v0.3"
+}
