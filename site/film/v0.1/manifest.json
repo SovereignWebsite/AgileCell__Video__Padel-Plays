@@ -89,5 +89,16 @@
    "sha256": "0d77b2fad3099f2223f205d240a5a93424294ce9a9e7c7bedd4ffb7ee0c3034f"
   }
  ],
- "renders": []
+ "renders": [
+  {
+   "name": "padel-plays-v0.1-landscape.mp4",
+   "bytes": 16120783,
+   "sha256": "6d873858d7a2bed46a43984c6d981fffc60abdac6f720f11344a1de0c66aa4d1"
+  },
+  {
+   "name": "padel-plays-v0.1-portrait.mp4",
+   "bytes": 14885019,
+   "sha256": "a4be2e79869712d573d24f04965d23b2c783b50f781be9876c106a331f9f46fe"
+  }
+ ]
 }
