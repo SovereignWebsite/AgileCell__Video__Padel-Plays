@@ -113,5 +113,76 @@
    "sha256": "0d77b2fad3099f2223f205d240a5a93424294ce9a9e7c7bedd4ffb7ee0c3034f"
   }
  ],
- "renders": []
+ "renders": [
+  {
+   "name": "padel-plays-v0.6-back-glass-defence-landscape.mp4",
+   "bytes": 3044068,
+   "sha256": "2e92d46ca47f2e2920185ce709693aa622840617bfcbc5ac8b57ef637600d4cc"
+  },
+  {
+   "name": "padel-plays-v0.6-back-glass-defence-portrait.mp4",
+   "bytes": 2882464,
+   "sha256": "28d18e188630e38276f8965ab95533ba2976ac701bc53f235069146558ed661d"
+  },
+  {
+   "name": "padel-plays-v0.6-bandeja-and-recovery-landscape.mp4",
+   "bytes": 3211489,
+   "sha256": "5c424c29c906ce3c5fc81fb6327a7083c155707c4cf4c6e85c5469c06939fe50"
+  },
+  {
+   "name": "padel-plays-v0.6-bandeja-and-recovery-portrait.mp4",
+   "bytes": 2996374,
+   "sha256": "7dfcc628c758ff58a44369b5dbec26f4344cf50a360a2242b1cbb7fdbdb80bcd"
+  },
+  {
+   "name": "padel-plays-v0.6-chiquita-landscape.mp4",
+   "bytes": 2723447,
+   "sha256": "a9f729f8dbf19444f9716d2a82fc22910504003fbcb43c24c7171c22a398ac38"
+  },
+  {
+   "name": "padel-plays-v0.6-chiquita-portrait.mp4",
+   "bytes": 2558392,
+   "sha256": "fa8700ba4a9cbb3129e015bd6fcc120bd7ae8b432914336b9d1d56000e81652c"
+  },
+  {
+   "name": "padel-plays-v0.6-landscape.mp4",
+   "bytes": 17122618,
+   "sha256": "1f589221d67ec2a628e8fd3e6d924bf9b234472ff3292f4972761d30b590da20"
+  },
+  {
+   "name": "padel-plays-v0.6-lob-to-take-net-landscape.mp4",
+   "bytes": 3588997,
+   "sha256": "50a236352d6266505d38789fb668c93cffec5f5094ececb25e0e1502a4f6b16b"
+  },
+  {
+   "name": "padel-plays-v0.6-lob-to-take-net-portrait.mp4",
+   "bytes": 3344631,
+   "sha256": "5533010cb93d9f34e83926bb0d9f6cc5bc42588d6a153ed629c776fb21760b5a"
+  },
+  {
+   "name": "padel-plays-v0.6-portrait.mp4",
+   "bytes": 16035554,
+   "sha256": "d8f8e71f684b123655e710e57493d0bb5a693c3d4c785f02000078e819658505"
+  },
+  {
+   "name": "padel-plays-v0.6-serve-and-move-in-landscape.mp4",
+   "bytes": 2908079,
+   "sha256": "080e74ac40ac6b5d52d7e0ef4a22eba77dc9b1c677b16c745911214a49321ba3"
+  },
+  {
+   "name": "padel-plays-v0.6-serve-and-move-in-portrait.mp4",
+   "bytes": 2781678,
+   "sha256": "ba6906173bc3af928d6a192f3fad5a2ad08bfeada62e16fd4e558f5c1ae5479b"
+  },
+  {
+   "name": "padel-plays-v0.6-through-the-middle-landscape.mp4",
+   "bytes": 2986453,
+   "sha256": "6fd823abbbf097c2d39283e945ce5b66e1fa47c082e2839ee0942d6a50b40ae8"
+  },
+  {
+   "name": "padel-plays-v0.6-through-the-middle-portrait.mp4",
+   "bytes": 2855414,
+   "sha256": "c46a45cffeef27e9e22e1aee4ad6e725e1bef3c94f88b35827a2126ac4923a40"
+  }
+ ]
 }
