@@ -1,18 +1,20 @@
 // Renders the film frame by frame in headless Chromium (frame.js on the studio's own padel.js and plays.js), pipes
 // the frames to ffmpeg, lays the six talks at their scene times, and writes an MP4. Frame exact: frame n is t = n/fps.
-//   node render.mjs <padel-site-dir> <landscape|portrait> <out.mp4> [--workers 4]
+//   node render.mjs <padel-site-dir> <landscape|portrait> <out.mp4> [--scenes ../v0.2/scenes.json] [--workers 4]
 //   node render.mjs <padel-site-dir> <landscape|portrait> <prefix> --stills 0,10.5,...   (PNG stills only)
+// Tile paths in a scenes file are relative to that file.
 import { createRequire } from 'node:module';
 import { spawn, execFileSync } from 'node:child_process';
 import { readFileSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const here = dirname(fileURLToPath(import.meta.url)), film = JSON.parse(readFileSync(join(here, '../v0.1/scenes.json'), 'utf8'));
-const [site, fmtName, out] = process.argv.slice(2), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const here = dirname(fileURLToPath(import.meta.url)), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
+const scenesFile = join(here, arg('--scenes', '../v0.2/scenes.json')), film = JSON.parse(readFileSync(scenesFile, 'utf8'));
+const [site, fmtName, out] = process.argv.slice(2);
 const fmt = film.formats[fmtName], fps = film.fps, frames = Math.round(film.total_seconds * fps), workers = +arg('--workers', 4), stills = arg('--stills', null);
 const data = (f, type) => `data:${type};base64,${readFileSync(f).toString('base64')}`;
-const tiles = Object.fromEntries(film.scenes[0].items.map((it) => [it.play, data(join(here, '../v0.1', it.tile), 'image/png')]));
+const c0 = film.scenes[0], tiles = Object.fromEntries((c0.items || [c0]).map((it) => [it.play, data(join(dirname(scenesFile), it.tile), 'image/png')]));
 const html = `<!doctype html><html><body style="margin:0;background:#0f1e3d"><canvas id="c" width="${fmt.w}" height="${fmt.h}"></canvas>
 <script>${readFileSync(join(site, 'tactics/plays.js'), 'utf8')}</script><script>${readFileSync(join(site, 'studio/assets/padel.js'), 'utf8')}</script>
 <script>${readFileSync(join(here, 'frame.js'), 'utf8')}</script></body></html>`;

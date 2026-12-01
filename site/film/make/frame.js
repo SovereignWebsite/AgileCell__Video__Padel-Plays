@@ -76,10 +76,21 @@
       }
       mark();
     }
+    function playcover(s) {
+      // frame 0 of a one-play cut: what the play is called, one accent word, and the play itself as the hub shows it
+      c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
+      const top = P ? 330 : 120;
+      c.font = font(700, P ? 34 : 30); c.fillStyle = MINT; c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillText(s.kicker, W / 2, top);
+      const hh = headline(s.headline, s.accent, W / 2, top + (P ? 120 : 100), P ? 96 : 84, P ? W - 120 : W - 240);
+      const tw = P ? W - 96 : 1180, th = tw * 560 / 992, x = (W - tw) / 2, y = top + (P ? 120 : 100) + hh + (P ? 20 : 10);
+      c.save(); rrect(x, y, tw, th, 16); c.clip(); c.drawImage(assets.tiles[s.play], x, y, tw, th); c.restore();
+      c.lineWidth = 2; c.strokeStyle = 'rgba(134,201,166,.6)'; rrect(x, y, tw, th, 16); c.stroke();
+      mark();
+    }
     function end(s) {
       c.fillStyle = NAVY; c.fillRect(0, 0, W, H);
-      let y = P ? 560 : 330;
-      y += headline(s.on_screen, 'Six', W / 2, y, P ? 80 : 72, P ? W - 120 : W - 200) + (P ? 40 : 24);
+      let y = P ? 560 : 300;
+      y += headline(s.on_screen, s.accent || 'Six', W / 2, y, P ? 80 : 72, P ? W - 120 : W - 200) + (P ? 40 : 24);
       y += centred([s.address], y + 8, P ? 44 : 40, WHITE, 700) + (P ? 40 : 28);
       for (const l of s.lines) y += centred(wrap(l, P ? W - 140 : W - 300, font(500, P ? 34 : 32)), y, P ? 34 : 32, WHITE, 500, 1.35) + (P ? 14 : 8);
       y += P ? 30 : 20; centred(wrap(s.made, P ? W - 140 : W - 300, font(500, P ? 30 : 28)), y, P ? 30 : 28, MINT, 600);
@@ -88,7 +99,7 @@
     function draw(t) {
       t = Math.max(0, Math.min(total - 1e-6, t));
       const i = scenes.findIndex((s) => t >= s.start && t < s.start + s.seconds), s = scenes[i], tl = t - s.start;
-      if (s.kind === 'index') cover(s, tl); else if (s.kind === 'play') play(s, i, tl); else end(s, tl);
+      if (s.kind === 'index') cover(s, tl); else if (s.kind === 'playcover') playcover(s); else if (s.kind === 'play') play(s, i, tl); else end(s, tl);
       // a short dip to navy between scenes; frame 0 is the cover, complete, and the last 3 s are held still
       const inA = i === 0 ? 1 : Math.min(1, tl / 0.3), outA = i === scenes.length - 1 ? 1 : Math.min(1, (s.seconds - tl) / 0.3), a = Math.min(inA, outA);
       if (a < 1) { c.globalAlpha = 1 - a; c.fillStyle = NAVY; c.fillRect(0, 0, W, H); c.globalAlpha = 1; }
