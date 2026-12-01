@@ -30,9 +30,11 @@
     // a headline with one accent word
     function headline(text, accent, cx, y, px, max) {
       const f = font(800, px), lines = wrap(text, max, f); c.font = f; c.textBaseline = 'alphabetic';
-      // no line of one word alone (creative director): move a word down from the line above
-      while (lines.length > 1 && !lines[lines.length - 1].includes(' ') && lines[lines.length - 2].split(' ').length > 2) {
-        const up = lines[lines.length - 2].split(' '); lines[lines.length - 1] = up.pop() + ' ' + lines[lines.length - 1]; lines[lines.length - 2] = up.join(' ');
+      // two lines are balanced, never one word alone (creative director): the break that makes the longer line shortest
+      if (lines.length === 2) {
+        const words = text.split(' '); let best = null;
+        for (let k = 2; k <= words.length - 2; k++) { const a = words.slice(0, k).join(' '), b = words.slice(k).join(' '), m = Math.max(c.measureText(a).width, c.measureText(b).width); if (m <= max && (!best || m < best.m)) best = { a, b, m }; }
+        if (best) { lines[0] = best.a; lines[1] = best.b; }
       }
       lines.forEach((l, i) => { let x = cx - c.measureText(l).width / 2; for (const [k, w] of l.split(' ').entries()) { const s = (k ? ' ' : '') + w; c.fillStyle = w === accent ? AMBER : WHITE; c.textAlign = 'left'; c.fillText(s, x, y + i * px * 1.12); x += c.measureText(s).width; } });
       return lines.length * px * 1.12;

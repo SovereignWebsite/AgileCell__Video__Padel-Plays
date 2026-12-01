@@ -1,6 +1,6 @@
 // Renders the film frame by frame in headless Chromium (frame.js on the studio's own padel.js and plays.js), pipes
 // the frames to ffmpeg, lays the six talks at their scene times, and writes an MP4. Frame exact: frame n is t = n/fps.
-//   node render.mjs <padel-site-dir> <landscape|portrait> <out.mp4> [--scenes ../v0.5/scenes.json] [--workers 4]
+//   node render.mjs <padel-site-dir> <landscape|portrait> <out.mp4> [--scenes ../v0.6/scenes.json] [--workers 4]
 //   node render.mjs <padel-site-dir> <landscape|portrait> <prefix> --stills 0,10.5,...   (PNG stills only)
 // Tile paths in a scenes file are relative to that file.
 import { createRequire } from 'node:module';
@@ -10,7 +10,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = dirname(fileURLToPath(import.meta.url)), arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
-const scenesFile = join(here, arg('--scenes', '../v0.5/scenes.json')), film = JSON.parse(readFileSync(scenesFile, 'utf8'));
+const scenesFile = join(here, arg('--scenes', '../v0.6/scenes.json')), film = JSON.parse(readFileSync(scenesFile, 'utf8'));
 const [site, fmtName, out] = process.argv.slice(2);
 const fmt = film.formats[fmtName], fps = film.fps, frames = Math.round(film.total_seconds * fps), workers = +arg('--workers', 4), stills = arg('--stills', null);
 const data = (f, type) => `data:${type};base64,${readFileSync(f).toString('base64')}`;

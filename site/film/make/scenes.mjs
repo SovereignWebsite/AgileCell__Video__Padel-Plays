@@ -1,4 +1,4 @@
-// Writes ../v0.5/scenes.json (the full film) and ../v0.4/plays/<id>.json (one cut per play): the film as data, in the shape of the Padel Studio's lesson-tour v0.1 scenes.json
+// Writes ../v0.6/scenes.json (the full film) and ../v0.4/plays/<id>.json (one cut per play): the film as data, in the shape of the Padel Studio's lesson-tour v0.1 scenes.json
 // (format, voice, scenes with seconds, on_screen, narration, audio), plus the subtitle cues from ../cues.json.
 //   node scenes.mjs <padel-site-dir>
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -7,7 +7,7 @@ const dir = process.argv[2];
 const ctx = { window: {} }; vm.runInNewContext(readFileSync(`${dir}/tactics/plays.js`, 'utf8'), ctx);
 const LIB = ctx.window.Padel.LIBRARY, cues = JSON.parse(readFileSync(new URL('../cues.json', import.meta.url))).talks;
 const ORDER = LIB.map((p) => p.id); // the library's own order, as /tactics/ shows it
-const LEAD = 0.6, TAIL = 1.0, V = 'v0.5';
+const LEAD = 0.6, TAIL = 1.0, V = 'v0.6';
 // Each play's signature moment (creative director, 1 Dec 2026): the time in the play and the view its cover draws
 const MOMENT = { 'lob-to-take-net': [2.4, 'behind'], 'bandeja-and-recovery': [2.0, 'behind'], chiquita: [2.7, 'behind'], 'back-glass-defence': [1.0, 'behind'], 'serve-and-move-in': [2.05, 'behind'], 'through-the-middle': [0.9, 'behind'] };
 // The hook on each one-play cover: the viewer's payoff, 7 words or fewer, from the play's own summary (claims.md)

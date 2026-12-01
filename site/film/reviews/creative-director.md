@@ -46,3 +46,10 @@ By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note g
 | "Let the glass slow the ball" leaves "ball" alone on line two | No headline line is ever one word: the line breaker moves a word down ("Let the glass slow / the ball") |
 | Small, the film lead's call: the chiquita's arc small at phone size | Left as the hub's renderer draws it (the plays as they are); v0.4's 10% larger picture helps |
 | The lob's 8 words and the chiquita's "volley" (panel) | Fixed in v0.4, carried into v0.5 |
+
+## v0.6 (1 Dec 2026): the creative director's last note on v0.4
+
+| Note | v0.6 |
+|---|---|
+| Balance the wrap as a rule, never a single word on the last line: "Make them / lift the ball", "Let the glass / slow the ball"; check all six | Two-line headlines break where the longer line is shortest (v0.5 only avoided a lone word, giving "Make them lift / the ball"). All seven covers checked: "Six padel plays, / each under a minute"; "Lost the net? / Lob it back"; "Answer the lob, / keep the net"; "Make them / lift the ball"; "Let the glass / slow the ball"; "Serve, then walk / in to the net"; "Make both / opponents hesitate" |
+| Panel, untested: a gain-led full-cover line ("Six plays that win padel points") | Not taken: the creative director passed "each under a minute" as checkable; "win points" is not a claim the library makes. For Dinis if he wants it |
