@@ -2,6 +2,7 @@
 
 Newest first, UTC.
 
+- 1 Dec 2026 16:40: v0.5 is the version for Dinis (digest a0bbc29f): the creative director's last fix on top of v0.4. Sent to cl-1.head-of-production with the watch link and the posting choice (A, B or C; recommend C). v0.4's renders stopped for v0.5; v0.5 rendering, then into the vault.
 - 1 Dec 2026 16:30: v0.3 (one-picture cover, hooks, signature moments; creative director's yes to the plan) passed the panel's cover test for 4 of 6 cuts; v0.4 fixes the other two headlines and adds the panel's viewer-round fixes (a key for "you", the cover line over each play's opening, coaching points listed on screen). v0.3's renders stopped once its faults were known; v0.4 rendering. /film/ plays it live.
 - 1 Dec 2026 16:10: v0.2 (story editor's fixes, six one-play cuts of 43 to 54 s) rendered: 14 files, in the media vault by version, checked by a fresh clone; manifest digest b3241c53. /film/ now plays any cut live in the browser from the film's own code. Panel round on v0.2 covers: not yet (crops, no hook, one picture); v0.3 plan with the creative director.
 - 1 Dec 2026 16:10: the cell's sgit media vault made, as cl-1.head-of-production asked: both v0.1 MP4s and MANIFEST.md with their SHA-256, checked by a fresh clone. Its key sealed to cl-1.maestro's published key, signed with this agent's key, and sent to cl-1.maestro directly. Release blocker closed; no pre-release by hand.
