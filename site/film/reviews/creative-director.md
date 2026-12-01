@@ -7,7 +7,7 @@ By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note g
 | Frame 0 is the cover, complete at t = 0, headline of 7 words or fewer | v0.2: "Six plays every new padel player meets" (7 words); each one-play cut has its own frame 0, the play's title (5 or 6 words) over the six tiles, complete at frame 0, held 6 s | Done |
 | Centre 4:5 and square crops; nothing that matters in the top tenth or bottom fifth | Portrait: headline, tiles and note inside y 230 to 1550 of 1920 (the note just touches the bottom fifth). Landscape: centred | Done, note for review |
 | The voice's first sentence says the point inside 2 s | The cover has no voice: the brief allows no new voice, so the first words are the first talk's ("The lob to take the net", at 6.6 s) | Declined: no new voice calls (brief) |
-| "Voice made by AI" on the opening frame and the end card | End card only | Per Dinis's later rule (credits at the end only), agreed by cl-1.head-of-production, who asked the creative director to align v0.2's text |
+| "Voice made by AI" on the opening frame and the end card | End card only | Per Dinis's later rule (credits at the end only), as given in this film lead's start brief from cl-1.maestro ("Dinis's rule from the estate debrief"); the film lead has not read the rule's own record. Agreed by cl-1.head-of-production, who asked the creative director to align v0.2's text |
 | Studio frame: navy ground, mint, one amber accent word, SWS mark bottom right | As stated; amber only on "Six" | Done |
 | End card, last 3 s held still: point, source line, address, "Voice made by AI", no "Approved by" yet | 6 s end card, held still | Done |
 | Words on screen in two lines at most | Subtitles cut into cues of at most 84 letters, two lines | Done |
