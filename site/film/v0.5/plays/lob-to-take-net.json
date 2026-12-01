@@ -1,0 +1,171 @@
+{
+ "id": "padel-plays-lob-to-take-net",
+ "version": "v0.5",
+ "status": "draft",
+ "title": "The lob to take the net",
+ "builds_on": "The Padel Studio's lesson-tour v0.1 (/studio/films/lesson-tour/v0.1/scenes.json): the same player edition (film2.js: plays loop for the length of the talk, views alternate behind and top, speed 0.9, lead 0.6 s), the same talks and the same notation. Added here: all six plays, an opening of the six, subtitles timed to the audio (../cues.json), and landscape and portrait.",
+ "source": {
+  "repository": "SovereignWebsite/Site__Sport__Padel",
+  "commit": "3cee13ed531888fd566a6e36cd8ac43185f0d6f9",
+  "site": "https://padel.sport.sovereignweb.site",
+  "site_version_read": "v0.1.51 (3aceaee), 1 Dec 2026",
+  "note": "Read only. tactics/plays.js, studio/assets/padel.js and the six talks are byte for byte the files lesson-tour v0.1 names in its manifest."
+ },
+ "formats": {
+  "landscape": {
+   "w": 1920,
+   "h": 1080
+  },
+  "portrait": {
+   "w": 1080,
+   "h": 1920
+  }
+ },
+ "fps": 30,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The talks made for the tactics library by b.padel.studio, reused: no new voice calls. Said in the end credits only (Dinis's rule from the estate debrief)."
+ },
+ "library_note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+ "scenes": [
+  {
+   "id": "cover",
+   "kind": "playcover",
+   "seconds": 2.5,
+   "headline": "Lost the net? Lob it back",
+   "accent": "Lob",
+   "kicker": "The lob to take the net · 1 of 6 · Beginner",
+   "summary": "When the other pair holds the net, a good lob over them is the safest way to win it back.",
+   "play": "lob-to-take-net",
+   "at": 2.4,
+   "view": "behind"
+  },
+  {
+   "id": "lob-to-take-net",
+   "kind": "play",
+   "play": "lob-to-take-net",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 46.4,
+   "on_screen": "The lob to take the net",
+   "kicker": "1 of 6 · Beginner",
+   "narration": "The lob to take the net. In padel the pair at the net usually controls the point. From the back of the court you rarely beat them with power: the glass gives them a second chance and the net player has the better angle. The lob changes that. Played high and deep, over the net player's backhand side when you can, it forces them to turn and run back. While the ball is in the air, both of you walk forward together. If the lob is good, they can only send back a defensive ball, and you volley from the net. The roles have swapped. Coaching points. aim high and deep rather than close to the lines; move as a pair, not one at a time; stop and split-step as they hit.",
+   "audio": "/tactics/audio/lob-to-take-net.mp3",
+   "audio_seconds": 44.8,
+   "cues": [
+    {
+     "start": 0,
+     "end": 1.63,
+     "text": "The lob to take the net."
+    },
+    {
+     "start": 2.26,
+     "end": 5.67,
+     "text": "In padel the pair at the net usually controls the point."
+    },
+    {
+     "start": 6.21,
+     "end": 9.09,
+     "text": "From the back of the court you rarely beat them with power:"
+    },
+    {
+     "start": 9.54,
+     "end": 14.07,
+     "text": "the glass gives them a second chance and the net player has the better angle."
+    },
+    {
+     "start": 14.75,
+     "end": 16.08,
+     "text": "The lob changes that."
+    },
+    {
+     "start": 16.45,
+     "end": 20.53,
+     "text": "Played high and deep, over the net player's backhand side when you can,"
+    },
+    {
+     "start": 20.88,
+     "end": 23.22,
+     "text": "it forces them to turn and run back."
+    },
+    {
+     "start": 23.8,
+     "end": 27.23,
+     "text": "While the ball is in the air, both of you walk forward together."
+    },
+    {
+     "start": 27.77,
+     "end": 31.25,
+     "text": "If the lob is good, they can only send back a defensive ball,"
+    },
+    {
+     "start": 31.6,
+     "end": 33.11,
+     "text": "and you volley from the net."
+    },
+    {
+     "start": 33.65,
+     "end": 34.84,
+     "text": "The roles have swapped."
+    },
+    {
+     "start": 35.08,
+     "end": 36.01,
+     "text": "Coaching points:"
+    },
+    {
+     "start": 36.46,
+     "end": 39.01,
+     "text": "aim high and deep rather than close to the lines;"
+    },
+    {
+     "start": 39.34,
+     "end": 44.45,
+     "text": "move as a pair, not one at a time; stop and split-step as they hit."
+    }
+   ],
+   "hook": "Lost the net? Lob it back",
+   "hook_accent": "Lob",
+   "points": [
+    {
+     "text": "Aim high and deep rather than close to the lines",
+     "at": 36.46
+    },
+    {
+     "text": "Move as a pair, not one at a time",
+     "at": 39.34
+    },
+    {
+     "text": "Stop and split-step as they hit",
+     "at": 42.01
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 5,
+   "on_screen": "Lost the net? Lob it back",
+   "accent": "Lob",
+   "lines": [
+    "Plays, animation and talks: the Padel Studio of the Padel UK hub, a Sovereign Website site",
+    "Voice made by AI (ElevenLabs, a premade voice)",
+    "Made by AI agents, approved by people"
+   ],
+   "note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+   "address": "padel.sport.sovereignweb.site/tactics",
+   "made": "Film made as code: padel-plays.video.cells.sovereignweb.site"
+  }
+ ],
+ "total_seconds": 53.9,
+ "cut_of": "padel-plays v0.5"
+}

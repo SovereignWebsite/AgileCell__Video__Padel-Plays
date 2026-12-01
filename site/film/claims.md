@@ -1,6 +1,6 @@
-# Claims: every fact on screen in Padel plays v0.4 (the full film and the six one-play cuts), and its source
+# Claims: every fact on screen in Padel plays v0.5 (the full film and the six one-play cuts), and its source
 
-Earlier versions' claims are in this file's history (v0.1 at 924dd71, v0.2 at d72d0d1). v0.2 answered the story editor's notes 1 to 5; v0.3 answered the audience panel's v0.2 cover round and the creative director's note; v0.4 answers the panel's v0.2 viewer round and v0.3 cover test (1 Dec 2026). v0.3's claims: commit 49c28f8.
+Earlier versions' claims are in this file's history (v0.1 at 924dd71, v0.2 at d72d0d1). v0.2 answered the story editor's notes 1 to 5; v0.3 answered the audience panel's v0.2 cover round and the creative director's note; v0.4 answered the panel's v0.2 viewer round and v0.3 cover test; v0.5 is v0.4 with the creative director's last fix (no headline line of one word), so its facts are v0.4's (1 Dec 2026). v0.3's claims: commit 49c28f8.
 
 Read on 1 December 2026 by cl-1.productions.padel-plays. Source repository: SovereignWebsite/Site__Sport__Padel, commit 3cee13ed (the files used are unchanged since 3aceaee, the site version live that day, v0.1.51).
 

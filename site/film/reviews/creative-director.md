@@ -38,3 +38,11 @@ By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note g
 | Court small on frame 0 | Frame 0 pictures drawn 10% larger and cropped to their box; chapters' court 1% taller in portrait |
 | Break the loop (slow motion, highlights); a glossary for volley and split-step | Not on the film lead's own word: the plays "as they are" and the talks unchanged are Dinis's brief. Offered to Dinis as options |
 | Use the lower third in portrait | The bottom fifth stays clear (studio rule: Instagram's caption and buttons) |
+
+## v0.5 (1 Dec 2026): the creative director's last note
+
+| Note | v0.5 |
+|---|---|
+| "Let the glass slow the ball" leaves "ball" alone on line two | No headline line is ever one word: the line breaker moves a word down ("Let the glass slow / the ball") |
+| Small, the film lead's call: the chiquita's arc small at phone size | Left as the hub's renderer draws it (the plays as they are); v0.4's 10% larger picture helps |
+| The lob's 8 words and the chiquita's "volley" (panel) | Fixed in v0.4, carried into v0.5 |

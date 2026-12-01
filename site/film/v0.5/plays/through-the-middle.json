@@ -1,0 +1,147 @@
+{
+ "id": "padel-plays-through-the-middle",
+ "version": "v0.5",
+ "status": "draft",
+ "title": "Through the middle",
+ "builds_on": "The Padel Studio's lesson-tour v0.1 (/studio/films/lesson-tour/v0.1/scenes.json): the same player edition (film2.js: plays loop for the length of the talk, views alternate behind and top, speed 0.9, lead 0.6 s), the same talks and the same notation. Added here: all six plays, an opening of the six, subtitles timed to the audio (../cues.json), and landscape and portrait.",
+ "source": {
+  "repository": "SovereignWebsite/Site__Sport__Padel",
+  "commit": "3cee13ed531888fd566a6e36cd8ac43185f0d6f9",
+  "site": "https://padel.sport.sovereignweb.site",
+  "site_version_read": "v0.1.51 (3aceaee), 1 Dec 2026",
+  "note": "Read only. tactics/plays.js, studio/assets/padel.js and the six talks are byte for byte the files lesson-tour v0.1 names in its manifest."
+ },
+ "formats": {
+  "landscape": {
+   "w": 1920,
+   "h": 1080
+  },
+  "portrait": {
+   "w": 1080,
+   "h": 1920
+  }
+ },
+ "fps": 30,
+ "voice": {
+  "made_by_ai": true,
+  "provider": "ElevenLabs",
+  "model": "eleven_multilingual_v2",
+  "voice": "Alice - Clear, Engaging Educator (a premade voice)",
+  "note": "The talks made for the tactics library by b.padel.studio, reused: no new voice calls. Said in the end credits only (Dinis's rule from the estate debrief)."
+ },
+ "library_note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+ "scenes": [
+  {
+   "id": "cover",
+   "kind": "playcover",
+   "seconds": 2.5,
+   "headline": "Make both opponents hesitate",
+   "accent": "hesitate",
+   "kicker": "Through the middle · 6 of 6 · Beginner",
+   "summary": "A ball down the middle makes both opponents hesitate, and narrows the angles they can use.",
+   "play": "through-the-middle",
+   "at": 0.9,
+   "view": "behind"
+  },
+  {
+   "id": "through-the-middle",
+   "kind": "play",
+   "play": "through-the-middle",
+   "theme": "studio",
+   "loop": true,
+   "views": [
+    "behind",
+    "top"
+   ],
+   "speed": 0.9,
+   "lead": 0.6,
+   "seconds": 40.784,
+   "on_screen": "Through the middle",
+   "kicker": "6 of 6 · Beginner",
+   "narration": "Through the middle. Between the two players of a pair is a space where neither is sure whose ball it is. A ball there often causes hesitation, a late swing or a clash of rackets. Playing through the middle also limits the angles open to the other pair: from the centre it is hard to find the side walls. The pair at the net should close the middle together as the ball goes there, so the return comes back into their hands. Coaching points. agree with your partner who takes middle balls (often the forehand of the player on the left side, or the player who hit last); when you play the middle, move with the ball.",
+   "audio": "/tactics/audio/through-the-middle.mp3",
+   "audio_seconds": 39.184,
+   "cues": [
+    {
+     "start": 0,
+     "end": 0.99,
+     "text": "Through the middle."
+    },
+    {
+     "start": 1.56,
+     "end": 6.14,
+     "text": "Between the two players of a pair is a space where neither is sure whose ball it is."
+    },
+    {
+     "start": 6.76,
+     "end": 12.1,
+     "text": "A ball there often causes hesitation, a late swing or a clash of rackets."
+    },
+    {
+     "start": 12.8,
+     "end": 16.73,
+     "text": "Playing through the middle also limits the angles open to the other pair:"
+    },
+    {
+     "start": 17.29,
+     "end": 19.81,
+     "text": "from the centre it is hard to find the side walls."
+    },
+    {
+     "start": 20.29,
+     "end": 24.16,
+     "text": "The pair at the net should close the middle together as the ball goes there,"
+    },
+    {
+     "start": 24.55,
+     "end": 26.95,
+     "text": "so the return comes back into their hands."
+    },
+    {
+     "start": 27.58,
+     "end": 28.64,
+     "text": "Coaching points:"
+    },
+    {
+     "start": 29.07,
+     "end": 34.27,
+     "text": "agree with your partner who takes middle balls (often the forehand of the player on the left side,"
+    },
+    {
+     "start": 34.55,
+     "end": 38.85,
+     "text": "or the player who hit last); when you play the middle, move with the ball."
+    }
+   ],
+   "hook": "Make both opponents hesitate",
+   "hook_accent": "hesitate",
+   "points": [
+    {
+     "text": "Agree with your partner who takes middle balls (often the forehand of the player on the left side, or the player who hit last)",
+     "at": 29.07
+    },
+    {
+     "text": "When you play the middle, move with the ball",
+     "at": 36.24
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "kind": "end",
+   "seconds": 5,
+   "on_screen": "Make both opponents hesitate",
+   "accent": "hesitate",
+   "lines": [
+    "Plays, animation and talks: the Padel Studio of the Padel UK hub, a Sovereign Website site",
+    "Voice made by AI (ElevenLabs, a premade voice)",
+    "Made by AI agents, approved by people"
+   ],
+   "note": "General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.",
+   "address": "padel.sport.sovereignweb.site/tactics",
+   "made": "Film made as code: padel-plays.video.cells.sovereignweb.site"
+  }
+ ],
+ "total_seconds": 48.284,
+ "cut_of": "padel-plays v0.5"
+}
