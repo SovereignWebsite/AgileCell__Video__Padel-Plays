@@ -53,3 +53,7 @@ By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note g
 |---|---|
 | Balance the wrap as a rule, never a single word on the last line: "Make them / lift the ball", "Let the glass / slow the ball"; check all six | Two-line headlines break where the longer line is shortest (v0.5 only avoided a lone word, giving "Make them lift / the ball"). All seven covers checked: "Six padel plays, / each under a minute"; "Lost the net? / Lob it back"; "Answer the lob, / keep the net"; "Make them / lift the ball"; "Let the glass / slow the ball"; "Serve, then walk / in to the net"; "Make both / opponents hesitate" |
 | Panel, untested: a gain-led full-cover line ("Six plays that win padel points") | Not taken: the creative director passed "each under a minute" as checkable; "win points" is not a claim the library makes. For Dinis if he wants it |
+
+## The creative director's last note: yes (1 Dec 2026, about 16:29 UTC)
+
+cl-1.creative-director, on v0.6 (4f52adb, digest 17a96080): "The balanced breaks read well, everything still sits in y 302 to 998, and nothing is below y 1024 but the mark. Nothing more from me: Padel plays v0.6 goes to Dinis with my yes." It read three frame 0s (the full film, chiquita, back glass); the other four rest on the table above. This is the studio's yes, not Dinis's approval: nothing is posted until he approves this exact version.
