@@ -1,0 +1,93 @@
+{
+ "about": "The files that make Padel plays v0.1's picture and sound. \"padel:\" paths are SovereignWebsite/Site__Sport__Padel at commit 3cee13ed, read only; \"film:\" paths are this site's /film/. The digest is the SHA-256 of the lines '<sha256>  <path>\\n' in this order. An approval names this digest.",
+ "production": "padel-plays",
+ "version": "v0.1",
+ "digest": "7834fbb74b95a82ccdc14391de5a2a3d2a89eeb9ded2c3f614c9ffd14357a02f",
+ "files": [
+  {
+   "path": "padel: studio/assets/padel.js",
+   "sha256": "1bae85835054d2fe5adb924f1708e0b68a64ca6ccce64f17d6b0ebd087676199"
+  },
+  {
+   "path": "padel: tactics/plays.js",
+   "sha256": "f2c76db48fad68e1fe95557bddc4c1b1572cbbbe47c57aa34fdce0fda06339b8"
+  },
+  {
+   "path": "padel: tactics/audio/lob-to-take-net.mp3",
+   "sha256": "4eab7bf64208b2a55d62e4a791a748f03cfb9e060e41a40fa51f53d6ec328c6e"
+  },
+  {
+   "path": "padel: tactics/audio/bandeja-and-recovery.mp3",
+   "sha256": "3aa8d903afc6abf8ba8ca9f288e3d09fb45e97e70b5011c7b7838b9fc59297c8"
+  },
+  {
+   "path": "padel: tactics/audio/chiquita.mp3",
+   "sha256": "4de6df914e1c93aa31a4a2e809ff7675c332eda509e514d2efe08d3cd81febce"
+  },
+  {
+   "path": "padel: tactics/audio/back-glass-defence.mp3",
+   "sha256": "ab184f085c7fa236be38e02ba5b7cbebbcaa2e9ce3c3fe8a5d34b022760591ee"
+  },
+  {
+   "path": "padel: tactics/audio/serve-and-move-in.mp3",
+   "sha256": "9a924480aba78e4729210ee788dba03bc9f1efd0daca229c38038752c2b93c31"
+  },
+  {
+   "path": "padel: tactics/audio/through-the-middle.mp3",
+   "sha256": "1b6a5a309fda805788c505e0eabdd2452951743e37fc00707bf88a12fc64b298"
+  },
+  {
+   "path": "film/make/align.mjs",
+   "sha256": "2ea5db44fb9e533a56b7da4d5d8de3bdd665959b16482ff0e5630b7b15703011"
+  },
+  {
+   "path": "film/make/scenes.mjs",
+   "sha256": "53738a6f6d676687b403f6fb7967594459f0c0d263d73232f2f5246dad898979"
+  },
+  {
+   "path": "film/make/frame.js",
+   "sha256": "64709e42065bc5e3d16988eaf88011148c3f232391a62e52bc80a86b992137d7"
+  },
+  {
+   "path": "film/make/render.mjs",
+   "sha256": "93b5d0e46afe51bdea7d106fcf3c3d620a459b9df8b6ecbe7ce43d737a9ae0fb"
+  },
+  {
+   "path": "film/cues.json",
+   "sha256": "75171ddda18b80ac82afcb35961e1034d3132b8d099982d07d3f8fac86151a1b"
+  },
+  {
+   "path": "film/v0.1/scenes.json",
+   "sha256": "15c9a38df0ab1c20f99a7b498aee5d6ae06fbdf8ff4b3f3dc8acf082b0d1a6ab"
+  },
+  {
+   "path": "film/assets/sws-wordmark-navy.svg",
+   "sha256": "2e1c35a0e917d21ff9f5e0b21ffee2b67981ef745a0dc80c23c0398bc1d7ee57"
+  },
+  {
+   "path": "film/v0.1/tiles/lob-to-take-net.png",
+   "sha256": "726035eebb6973c71d0a01402f08d4ae8ef9ac1f4f1c7bcc7d16b8934db5e2cd"
+  },
+  {
+   "path": "film/v0.1/tiles/bandeja-and-recovery.png",
+   "sha256": "cad53ce71c5af1276b4eb481012dca3ec78d629aacc7c4380fdccf3eb9617311"
+  },
+  {
+   "path": "film/v0.1/tiles/chiquita.png",
+   "sha256": "72390317bab220b47149f91c7282eb96e1ce8a3ce716c5249fd9a0fb29405d39"
+  },
+  {
+   "path": "film/v0.1/tiles/back-glass-defence.png",
+   "sha256": "37b77ffffaccd51beb2a2c695107c2140e7b0069327d7696a7686840add93a5c"
+  },
+  {
+   "path": "film/v0.1/tiles/serve-and-move-in.png",
+   "sha256": "9c8bf014f9eb3c0c9cee8ddca6fef8468f99f2cbf69985858c08651f1ed57325"
+  },
+  {
+   "path": "film/v0.1/tiles/through-the-middle.png",
+   "sha256": "0d77b2fad3099f2223f205d240a5a93424294ce9a9e7c7bedd4ffb7ee0c3034f"
+  }
+ ],
+ "renders": []
+}
