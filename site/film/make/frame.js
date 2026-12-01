@@ -11,7 +11,7 @@
   function make(canvas, film, assets) {
     const W = canvas.width, H = canvas.height, P = H > W, c = canvas.getContext('2d');
     // the court's area: landscape, the frame above the subtitle strip; portrait, a square-ish band in the middle
-    const area = P ? { x: 0, y: 360, w: W, h: 1020 } : { x: 0, y: 150, w: W, h: H - 150 - 190 };
+    const area = P ? { x: 0, y: 360, w: W, h: 1030 } : { x: 0, y: 150, w: W, h: H - 150 - 190 };
     const off = document.createElement('canvas'); off.width = area.w; off.height = area.h;
     const R = new Padel.Renderer(off, { overlay: false });
     let t0 = 0; const scenes = film.scenes.map((s) => { const o = { ...s, start: t0 }; t0 += s.seconds; return o; });
@@ -20,6 +20,13 @@
     const wrap = (txt, max, f) => { c.font = f; const out = []; let line = ''; for (const w of String(txt).split(' ')) { const t = line ? line + ' ' + w : w; if (c.measureText(t).width > max && line) { out.push(line); line = w; } else line = t; } if (line) out.push(line); return out; };
     const rrect = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
     function mark() { const m = assets.mark, h = P ? 44 : 40, w = h * m.width / m.height; c.drawImage(m, W - w - (P ? 48 : 44), H - h - (P ? 70 : 28), w, h); }
+    function key(x, y) {
+      const px = P ? 28 : 26; c.textAlign = 'left'; c.textBaseline = 'middle'; c.font = font(600, px);
+      const parts = [['#e8603c', 'Orange: you (A1, A2)'], ['#2f6fd6', 'Blue: the other pair (B1, B2)']];
+      const w = parts.reduce((a, [, t]) => a + c.measureText(t).width + 52, 12); c.fillStyle = 'rgba(15,30,61,.85)'; rrect(x, y - px, w, px * 2, px); c.fill();
+      let cx = x + 20; for (const [col, t] of parts) { c.fillStyle = col; c.beginPath(); c.arc(cx + 8, y, 9, 0, Math.PI * 2); c.fill(); c.strokeStyle = WHITE; c.lineWidth = 2; c.stroke(); c.fillStyle = WHITE; c.fillText(t, cx + 26, y); cx += c.measureText(t).width + 52; }
+      c.textBaseline = 'alphabetic';
+    }
     // a headline with one accent word
     function headline(text, accent, cx, y, px, max) {
       const f = font(800, px), lines = wrap(text, max, f); c.font = f; c.textBaseline = 'alphabetic';
@@ -31,8 +38,11 @@
     const pics = {};
     function moment(id, at, view, x, y, w, h) {
       const k = `${id}|${at}|${view}|${w}x${h}`;
-      if (!pics[k]) { const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const r = new Padel.Renderer(cv, { overlay: false }); r.theme = 'studio'; r.view = view; r.setPlay(Padel.LIBRARY.find((p) => p.id === id)); r.draw(at); pics[k] = cv; }
-      c.save(); rrect(x, y, w, h, 16); c.clip(); c.drawImage(pics[k], x, y); c.restore();
+      // drawn 10% larger than the box and cropped to it, so the court fills more of a phone screen
+      const Z = 1.1, zw = Math.round(w * Z), zh = Math.round(h * Z);
+      if (!pics[k]) { const cv = document.createElement('canvas'); cv.width = zw; cv.height = zh; const r = new Padel.Renderer(cv, { overlay: false }); r.theme = 'studio'; r.view = view; r.setPlay(Padel.LIBRARY.find((p) => p.id === id)); r.draw(at); pics[k] = cv; }
+      c.save(); rrect(x, y, w, h, 16); c.clip(); c.drawImage(pics[k], x - (zw - w) / 2, y - (zh - h) * 0.25); c.restore();
+      key(x + 24, y + 40);
     }
     function hero(s) {
       // frame 0 of the full film: the headline and one picture, the most striking moment of the six
@@ -77,6 +87,23 @@
         c.textAlign = 'left'; c.textBaseline = 'alphabetic';
         c.font = font(700, 28); c.fillStyle = MINT; c.fillText(s.kicker, 64, 58);
         c.font = font(800, 58); c.fillStyle = WHITE; c.fillText(s.on_screen, 64, 124);
+      }
+      // the key, in the library's own words ("The near team (A, orange) is you; the far team (B, blue) is the other pair")
+      key(area.x + (P ? 28 : 40), area.y + (P ? 40 : 40));
+      // the cover's line, carried over the play's first seconds (the panel: a reason to watch in the first 3 s)
+      if (s.hook && tl < 3.6) {
+        const a = Math.min(1, (3.6 - tl) / 0.4); c.globalAlpha = a; const hp = P ? 64 : 60, bh = hp * 1.6, by = area.y + (P ? 80 : 74); // over the back wall, clear of the players
+        c.fillStyle = 'rgba(15,30,61,.88)'; c.fillRect(0, by, W, bh); headline(s.hook, s.hook_accent, W / 2, by + bh / 2 + hp * 0.36, hp, W - 80); c.globalAlpha = 1;
+      }
+      // the coaching points, listed as the talk reaches each one (the talk's own words)
+      const at = tl - (s.lead || 0), shown = (s.points || []).filter((pt) => at >= pt.at - 0.1);
+      if (shown.length) {
+        const px = P ? 34 : 30, pw = P ? W - 80 : 700, px0 = P ? 40 : W - pw - 40, lines = shown.map((pt) => wrap(pt.text, pw - 80, font(600, px)));
+        const ph = 70 + lines.reduce((a2, l) => a2 + l.length * px * 1.3 + 14, 0), py = area.y + (P ? 90 : 80);
+        c.fillStyle = 'rgba(15,30,61,.9)'; rrect(px0, py, pw, ph, 16); c.fill();
+        c.textAlign = 'left'; c.textBaseline = 'alphabetic'; c.font = font(700, px * 0.9); c.fillStyle = MINT; c.fillText('Coaching points', px0 + 32, py + 48);
+        let y = py + 60 + px; lines.forEach((ls, k) => { const last = k === lines.length - 1; c.fillStyle = last ? AMBER : WHITE; c.beginPath(); c.arc(px0 + 40, y - px * 0.33, 6, 0, Math.PI * 2); c.fill();
+          c.font = font(600, px); c.fillStyle = last ? WHITE : DIM; ls.forEach((l, j) => c.fillText(l, px0 + 62, y + j * px * 1.3)); y += ls.length * px * 1.3 + 14; });
       }
       // subtitles: the talk's own words, the cue being spoken, at most two lines
       const q = cueAt(s, tl);

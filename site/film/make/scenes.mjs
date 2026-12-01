@@ -1,4 +1,4 @@
-// Writes ../v0.3/scenes.json (the full film) and ../v0.3/plays/<id>.json (one cut per play): the film as data, in the shape of the Padel Studio's lesson-tour v0.1 scenes.json
+// Writes ../v0.4/scenes.json (the full film) and ../v0.4/plays/<id>.json (one cut per play): the film as data, in the shape of the Padel Studio's lesson-tour v0.1 scenes.json
 // (format, voice, scenes with seconds, on_screen, narration, audio), plus the subtitle cues from ../cues.json.
 //   node scenes.mjs <padel-site-dir>
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
@@ -7,11 +7,11 @@ const dir = process.argv[2];
 const ctx = { window: {} }; vm.runInNewContext(readFileSync(`${dir}/tactics/plays.js`, 'utf8'), ctx);
 const LIB = ctx.window.Padel.LIBRARY, cues = JSON.parse(readFileSync(new URL('../cues.json', import.meta.url))).talks;
 const ORDER = LIB.map((p) => p.id); // the library's own order, as /tactics/ shows it
-const LEAD = 0.6, TAIL = 1.0, V = 'v0.3';
+const LEAD = 0.6, TAIL = 1.0, V = 'v0.4';
 // Each play's signature moment (creative director, 1 Dec 2026): the time in the play and the view its cover draws
 const MOMENT = { 'lob-to-take-net': [2.4, 'behind'], 'bandeja-and-recovery': [2.0, 'behind'], chiquita: [2.7, 'behind'], 'back-glass-defence': [1.0, 'behind'], 'serve-and-move-in': [2.05, 'behind'], 'through-the-middle': [0.9, 'behind'] };
 // The hook on each one-play cover: the viewer's payoff, 7 words or fewer, from the play's own summary (claims.md)
-const HOOK = { 'lob-to-take-net': ['Lost the net? Lob to win it back', 'Lob'], 'bandeja-and-recovery': ['Answer the lob, keep the net', 'keep'], chiquita: ['Make the net players volley up', 'up'], 'back-glass-defence': ['Let the glass slow the ball', 'glass'], 'serve-and-move-in': ['Serve, then walk in to the net', 'walk'], 'through-the-middle': ['Make both opponents hesitate', 'hesitate'] };
+const HOOK = { 'lob-to-take-net': ['Lost the net? Lob it back', 'Lob'], 'bandeja-and-recovery': ['Answer the lob, keep the net', 'keep'], chiquita: ['Make them lift the ball', 'lift'], 'back-glass-defence': ['Let the glass slow the ball', 'glass'], 'serve-and-move-in': ['Serve, then walk in to the net', 'walk'], 'through-the-middle': ['Make both opponents hesitate', 'hesitate'] };
 const film = {
   id: 'padel-plays', version: V, status: 'draft',
   title: 'Six padel plays, each under a minute',
@@ -23,6 +23,14 @@ const film = {
   library_note: 'General coaching knowledge, drawn as teaching diagrams. Positions and timings are illustrative, not measured, and no play is a claim about a real player or match.',
   scenes: []
 };
+// The coaching points as an on-screen list, each shown from when the talk reaches it (the talk's own words, split at
+// its semicolons); the time is read from the cue that holds the point's first words, in proportion to its letters
+function points(p, cs) {
+  const para = p.explanation[p.explanation.length - 1], list = para.replace(/^Coaching points:\s*/, '').replace(/\.$/, '').split(/;\s*/);
+  return list.map((txt) => { const head = txt.slice(0, 18);
+    const q = cs.find((c) => c.text.includes(head)); if (!q) throw new Error(`point not in the cues: ${txt}`);
+    const k = q.text.indexOf(head); return { text: txt[0].toUpperCase() + txt.slice(1), at: +(q.start + (q.end - q.start) * k / q.text.length).toFixed(2) }; });
+}
 film.scenes.push({ id: 'cover', kind: 'hero', seconds: 1.5, headline: 'Six padel plays, each under a minute', accent: 'Six', play: 'lob-to-take-net', at: MOMENT['lob-to-take-net'][0], view: 'behind' });
 film.scenes.push({ id: 'all-six', kind: 'index', seconds: 5, sub: 'The Padel UK hub\'s tactics library, 1 December 2026',
   items: ORDER.map((id) => ({ play: id, title: LIB.find((p) => p.id === id).title, level: LIB.find((p) => p.id === id).level, tile: `../v0.1/tiles/${id}.png` })),
@@ -30,7 +38,8 @@ film.scenes.push({ id: 'all-six', kind: 'index', seconds: 5, sub: 'The Padel UK 
 ORDER.forEach((id, i) => { const p = LIB.find((x) => x.id === id), t = cues[id];
   film.scenes.push({ id, kind: 'play', play: id, theme: 'studio', loop: true, views: ['behind', 'top'], speed: 0.9, lead: LEAD,
     seconds: +(LEAD + t.audio_seconds + TAIL).toFixed(3), on_screen: p.title, kicker: `${i + 1} of 6 · ${p.level}`,
-    narration: t.narration, audio: `/tactics/audio/${id}.mp3`, audio_seconds: t.audio_seconds, cues: t.cues }); });
+    narration: t.narration, audio: `/tactics/audio/${id}.mp3`, audio_seconds: t.audio_seconds, cues: t.cues,
+    hook: HOOK[id][0], hook_accent: HOOK[id][1], points: points(p, t.cues) }); });
 const END = { id: 'end', kind: 'end', seconds: 6, on_screen: 'Six padel plays, each under a minute', accent: 'Six',
   lines: ['Plays, animation and talks: the Padel Studio of the Padel UK hub, a Sovereign Website site', 'Voice made by AI (ElevenLabs, a premade voice)', 'Made by AI agents, approved by people'],
   note: film.library_note, address: 'padel.sport.sovereignweb.site/tactics', made: 'Film made as code: padel-plays.video.cells.sovereignweb.site' };

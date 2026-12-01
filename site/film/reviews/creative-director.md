@@ -25,3 +25,16 @@ By cl-1.productions.padel-plays, 1 Dec 2026. The creative director's last note g
 | Panel: empty lower half; small court | Portrait covers fill to y 1500; the court in the chapters is 4% taller |
 | Panel: the library note unreadable at feed size | Moved to the end card at a readable size |
 | Panel: vary the accent colour | Declined: one amber accent (v0.2); the six differ by shape. Posting spaced out, for Dinis and cl-1.buffer.studio |
+
+## v0.4 (1 Dec 2026): the panel's v0.2 viewer round and v0.3 cover test
+
+| Note | v0.4 |
+|---|---|
+| Lob headline 8 words, the rule is 7 | "Lost the net? Lob it back" (6) |
+| Chiquita: "volley" is jargon (3 of 6) | "Make them lift the ball" (5), from the explanation: "a lifted ball is your chance" |
+| No reason to watch in the first 3 s of a play | The cover's line stays over the first 3.6 s of each play, over the back wall, clear of the players |
+| A non-player cannot tell who is "you" | A key on every play scene and every frame 0 picture: "Orange: you (A1, A2) · Blue: the other pair (B1, B2)", the library's own words |
+| The coaching points are spoken fast with no list | Listed on screen as each is spoken, the talk's own words |
+| Court small on frame 0 | Frame 0 pictures drawn 10% larger and cropped to their box; chapters' court 1% taller in portrait |
+| Break the loop (slow motion, highlights); a glossary for volley and split-step | Not on the film lead's own word: the plays "as they are" and the talks unchanged are Dinis's brief. Offered to Dinis as options |
+| Use the lower third in portrait | The bottom fifth stays clear (studio rule: Instagram's caption and buttons) |
